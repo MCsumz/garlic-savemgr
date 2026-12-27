@@ -20,10 +20,6 @@ npm run test:ui
 
 Native PFS creation and save installation still require validation on a PS5.
 
-## GTA6 decrypted imports
-
-Decrypted GTA6 imports (`PPSA01547`, `PPSA29660`, and `PPSA38500`) automatically rebuild their second-layer encrypted `ASAV` payloads from each save's `chives.dat` before installation. Keep `chives.dat` with the decrypted files. Multisave ZIPs are processed independently, one metadata file and container at a time; encrypted image imports are not reprocessed.
-
 ## Cloud Backups
 
 Open the Settings tab in the web UI to edit `/data/garlic/cloud.json`.
