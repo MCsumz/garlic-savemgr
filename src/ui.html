@@ -1371,8 +1371,12 @@ async function renderSettings() {
       + settingsInput('setAutoPoll', t('settings.poll_seconds', 'Poll Interval Seconds'), String(auto.poll_seconds || 5), 'number')
       + settingsInput('setAutoSettle', t('settings.settle_seconds', 'Settle Delay Seconds After Close'), String(auto.settle_seconds || 15), 'number')
       + '<div style="font-size:10px;color:var(--dm);margin:-4px 0 8px">' + t('settings.settle_help', 'Upload runs once after a watched game closes, then waits this many seconds for saves to finish writing.') + '</div>'
-      + '<label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx);font-weight:700;margin-top:10px">'
-      + '<input id="setAutoDecrypted" type="checkbox" ' + (auto.decrypted ? 'checked' : '') + ' style="accent-color:var(--ac);width:16px;height:16px"> ' + t('settings.decrypted_auto', 'Store automatic backups as decrypted files (_dec.zip)') + '</label>'
+      + '<label for="setAutoFormat" style="display:block;margin:8px 0 4px;font-size:10px;color:var(--dm);font-weight:700;text-transform:uppercase;letter-spacing:1px">' + t('settings.auto_format', 'Automatic Backup Format') + '</label>'
+      + '<select id="setAutoFormat" style="width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:8px 10px;border-radius:8px">'
+      + '<option value="encrypted"' + (!auto.both && !auto.decrypted ? ' selected' : '') + '>' + t('settings.format_encrypted', 'Encrypted, restorable (_enc.zip)') + '</option>'
+      + '<option value="decrypted"' + (!auto.both && auto.decrypted ? ' selected' : '') + '>' + t('settings.format_decrypted', 'Decrypted files (_dec.zip)') + '</option>'
+      + '<option value="both"' + (auto.both ? ' selected' : '') + '>' + t('settings.format_both', 'Both, as two ZIPs') + '</option>'
+      + '</select>'
       + '<label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx);font-weight:700;margin-top:10px">'
       + '<input id="setAutoQueueDrive" type="checkbox" ' + (auto.queue_for_browser_drive !== false ? 'checked' : '') + ' style="accent-color:var(--ac);width:16px;height:16px"> ' + t('settings.queue_drive', 'Queue Google Drive backups for browser upload') + '</label>'
       + '<div id="autoStatus" style="font-size:11px;color:var(--dm);margin-top:8px">' + t('settings.auto_loading', 'Auto status loading...') + '</div>'
@@ -1519,7 +1523,8 @@ async function saveCloudSettings() {
       auto_enabled: $('setAutoEnabled').checked,
       poll_seconds: parseInt($('setAutoPoll').value || '5', 10),
       settle_seconds: parseInt($('setAutoSettle').value || '15', 10),
-      decrypted: $('setAutoDecrypted').checked,
+      decrypted: $('setAutoFormat').value === 'decrypted',
+      both: $('setAutoFormat').value === 'both',
       queue_for_browser_drive: $('setAutoQueueDrive').checked
     }
   };
